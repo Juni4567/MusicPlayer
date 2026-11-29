@@ -129,6 +129,8 @@ class ExoPlayback(
               if (!isPrepared) {
                 isPrepared = true
                 callback?.onPrepare()
+              } else {
+                callback?.onPositionChange()
               }
             }
 

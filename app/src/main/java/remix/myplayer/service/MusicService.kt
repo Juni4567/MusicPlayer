@@ -227,7 +227,10 @@ class MusicService : BaseService(),
         return
       }
       field = value
-      if (value && ::playback.isInitialized) pushProgressUiState()
+      if (value && ::playback.isInitialized) {
+        pushProgressUiState()
+        updatePlaybackState()
+      }
       updateProgressTicker()
       lyricManager.isScreenOn = value
     }
@@ -545,6 +548,8 @@ class MusicService : BaseService(),
             handleCommand(Intent(ACTION_CMD).putExtra(EXTRA_COMMAND, Command.CHANGE_MODEL))
           ACTION_TOGGLE_TIMER ->
             handleCommand(Intent(ACTION_CMD).putExtra(EXTRA_COMMAND, Command.TOGGLE_TIMER))
+          ACTION_CLOSE ->
+            handleCommand(Intent(ACTION_CMD).putExtra(EXTRA_COMMAND, Command.CLOSE_NOTIFY))
         }
       }
     })
@@ -580,6 +585,7 @@ class MusicService : BaseService(),
     Timber.v("onIsPlayingChanged: $isPlaying")
     stateSource.updatePlaybackUiState(isPlaying = isPlaying)
     pushProgressUiState()
+    updatePlaybackState()
     updateProgressTicker()
     if (isPlaying) {
       updatePlayHistory()
@@ -677,6 +683,7 @@ class MusicService : BaseService(),
 
   override fun onPositionChange() {
     pushProgressUiState()
+    updatePlaybackState()
   }
 
   /**
@@ -897,15 +904,23 @@ class MusicService : BaseService(),
    * 亮屏且正在播放时定时推送界面进度
    */
   private fun updateProgressTicker() {
-    if (!isActive || !screenOn || !::playback.isInitialized || !isPlaying) {
+    if (!isActive || !::playback.isInitialized || !isPlaying) {
       progressTickerJob?.cancel()
       progressTickerJob = null
       return
     }
     if (progressTickerJob?.isActive == true) return
     progressTickerJob = launch {
+      var loopCount = 0
       while (isActive) {
-        pushProgressUiState()
+        if (screenOn) {
+          pushProgressUiState()
+        }
+        loopCount++
+        // Periodic sync to MediaSession to prevent system UI seekbar drift
+        if (loopCount % 10 == 0) {
+          updatePlaybackState()
+        }
         delay(100)
       }
     }
@@ -1432,6 +1447,7 @@ class MusicService : BaseService(),
     const val ACTION_LOVE = "$APLAYER_PACKAGE_NAME.love"
     const val ACTION_CHANGE_MODE = "$APLAYER_PACKAGE_NAME.change_mode"
     const val ACTION_TOGGLE_TIMER = "$APLAYER_PACKAGE_NAME.toggle_timer"
+    const val ACTION_CLOSE = "$APLAYER_PACKAGE_NAME.close"
 
     private const val INTERVAL_CONTROL = 500
   }

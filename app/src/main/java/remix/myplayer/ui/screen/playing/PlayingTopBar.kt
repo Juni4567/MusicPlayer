@@ -103,11 +103,13 @@ internal fun PlayingTopBar(song: Song, swatch: Palette.Swatch) {
       Text(
         text = cleanTitle,
         color = titleColor,
-        fontSize = 17.sp,
+        fontSize = 16.5.sp,
         fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
-        maxLines = 1,
+        maxLines = 2,
+        lineHeight = 20.sp,
+        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
         textAlign = TextAlign.Center,
-        modifier = Modifier.basicMarquee()
+        modifier = Modifier.padding(bottom = 2.dp)
       )
       if (detail.isNotEmpty() || timerRunning) {
         val detailText = when {

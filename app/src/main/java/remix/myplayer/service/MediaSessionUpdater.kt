@@ -181,6 +181,13 @@ class MediaSessionUpdater @Inject constructor(
           if (extras.timerRunning) R.drawable.ic_timer_on_24dp else R.drawable.ic_player_timer_24dp
         ).build()
       )
+      builder.addCustomAction(
+        PlaybackStateCompat.CustomAction.Builder(
+          MusicService.ACTION_CLOSE,
+          context.getString(R.string.close),
+          R.drawable.ic_close_white_24dp
+        ).build()
+      )
     }
     mediaSession.setPlaybackState(builder.build())
   }

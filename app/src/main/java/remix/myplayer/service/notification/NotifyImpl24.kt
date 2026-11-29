@@ -125,7 +125,9 @@ class NotifyImpl24(context: MusicService) : Notify(context) {
       .setColorized(true)
       .setStyle(
         androidx.media.app.NotificationCompat.MediaStyle()
-          .setShowActionsInCompactView(0, 1, 2)
+          .setShowActionsInCompactView(0, 1, 3)
+          .setShowCancelButton(true)
+          .setCancelButtonIntent(buildPendingIntent(service, Command.CLOSE_NOTIFY))
           .setMediaSession(service.mediaSession.sessionToken)
       )
       .build()

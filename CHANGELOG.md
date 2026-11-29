@@ -2,6 +2,21 @@
 
 All notable changes to A-Music (fork of APlayer) are documented in this file.
 
+## [2.9.13] — 2026-11-29
+
+### Highlights
+- **Notification Close Button**:
+  - Added dedicated Close action (`ic_close_white_24dp`) directly to the compact notification view alongside Previous and Play/Pause for effortless one-tap dismiss.
+  - Added explicit Close action to MediaSession playback controls on Android 13+ Quick Settings media controls.
+  - Wired cancel intent and dismissal lifecycle so closing from notification cleanly stops the playback service.
+- **Notification & Lockscreen Seekbar Real-Time Updates**:
+  - Fixed frozen/non-updating seekbar in notifications and lockscreen media player.
+  - Synchronized `PlaybackStateCompat` position and playback speed updates on play, pause, seek, and track readiness.
+  - Added background position keep-alive ticker to ensure time-interpolation stays accurate and prevents lockscreen scrubber drift.
+- **Two-Line Song Title in Main Player**:
+  - Updated the song title in the main player top bar to support up to two lines (`maxLines = 2`, `lineHeight = 20.sp`) with clean ellipsis overflow, maximizing visible track name information for long titles.
+- **Dual Release Builds**: Official release includes standard `A-Music-V2.9.13.apk` and pure `A-Music-V2.9.13-FOSS.apk` builds.
+
 ## [2.9.12] — 2026-11-18
 
 ### Highlights
