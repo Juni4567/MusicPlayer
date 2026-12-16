@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Build AndroidX Media3 1.8.0 FFmpeg audio decoder AAR for APlayer.
+# Build AndroidX Media3 1.8.0 FFmpeg audio decoder AAR for A-Music.
 #
 # Expected layout:
-#   APlayer/
+#   A-Music/
 #     app/
 #     third-party/media3/
 #     scripts/build_media3_ffmpeg.sh
@@ -129,7 +129,7 @@ read -r -a ENABLED_DECODERS <<< "${FFMPEG_DECODERS}"
 [[ "${#ENABLED_DECODERS[@]}" -gt 0 ]] || die "FFMPEG_DECODERS is empty"
 
 log "Configuration"
-printf 'APlayer root : %s\n' "${ROOT_DIR}"
+printf 'A-Music root : %s\n' "${ROOT_DIR}"
 printf 'Media3       : %s\n' "${MEDIA3_VERSION}"
 printf 'Media3 path  : %s\n' "${MEDIA3_DIR}"
 printf 'FFmpeg ref   : %s\n' "${FFMPEG_REF}"

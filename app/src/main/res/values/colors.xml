@@ -48,7 +48,6 @@
   <!--<color name="night_ripple_color">#353538</color>-->
   <color name="dark_select_color">#33ffffff</color>
   <color name="dark_library_color">#121212</color>
-  <color name="dark_icon_color">#F1F1EF</color>
   <color name="dark_surface_color">#1C1C1E</color>
   <color name="dark_surface2_color">#2A2A2E</color>
   <color name="dark_control_color">#3F434C</color>
@@ -57,45 +56,15 @@
   <color name="black_library_color">#121212</color>
 
   <!-- Brand gradient (splash / pattern covers) -->
-  <color name="brand_start">#E91E8C</color>
-  <color name="brand_end">#FF7A45</color>
-  <color name="brand_accent">#F04A6A</color>
-  <color name="brand_accent_purple">#603E88</color>
 
   <!--New End-->
 
-  <color name="light_scan_track_color">#edeceb</color>
-  <color name="light_nonenable_track_color">#ececec</color>
-  <color name="light_nonenable_progress_color">#d2d2d2</color>
-  <color name="light_nonenable_text_color">#afafaf</color>
-  <color name="light_enable_track_color">#d8d8d8</color>
-  <color name="light_enable_text_color">#808080</color>
 
-  <color name="dark_scan_track_color">#6d6c69</color>
-  <color name="dark_nonenable_track_color">@color/white</color>
-  <color name="dark_nonenable_progress_color">#555393</color>
-  <color name="dark_nonenable_text_color">@color/white</color>
-  <color name="dark_enable_track_color">@color/white</color>
-  <color name="dark_enable_text_color">@color/white</color>
 
-  <color name="light_normal_tab_text_color">#99ffffff</color>
-  <color name="dark_normal_tab_text_color">@color/dark_text_color_secondary</color>
 
-  <color name="default_accent_color">#555393</color>
-  <color name="player_top_detail_text_color">#7e7e7e</color>
-  <color name="player_time_text_color">#6b6b6b</color>
 
-  <color name="desktop_lyric_text_color">#d4d4d4</color>
-  <color name="desktop_lyric_control_color">#9f000000</color>
-  <color name="desktop_lyric_divider_color">#d4d4d4</color>
-  <color name="desktop_lyrics_window_background">#80000000</color>
-  <color name="desktop_lyrics_control_color">#ffffff</color>
-  <color name="desktop_lyrics_text_shadow_color">#000000</color>
 
-  <color name="default_model_button_color">#e2e4e8</color>
-  <color name="select_model_button_color">#ffce64</color>
 
-  <color name="accent_gray_color">#DEDEDE</color>
 
   <!--侧滑菜单-->
   <color name="drawer_effect_light">#f5f5f5</color>
@@ -106,25 +75,14 @@
   <color name="drawer_default_black">@color/black_background_color_main</color>
 
 
-  <color name="md_red_primary">#c91f37</color>
 
-  <color name="md_brown_primary">#7d6b5d</color>
 
-  <color name="md_navy_primary">#3a6960</color>
 
-  <color name="md_green_primary">#007b43</color>
 
-  <color name="md_yellow_primary">#ffb61e</color>
 
-  <color name="md_purple_primary">#5d3f6a</color>
 
-  <color name="md_indigo_primary">#6967ab</color>
 
-  <color name="md_plum_primary">#db5a6b</color>
 
-  <color name="md_blue_primary">#F04A6A</color>
 
-  <color name="md_white_primary">#fefefe</color>
 
-  <color name="md_pink_primary">#fa7299</color>
 </resources>

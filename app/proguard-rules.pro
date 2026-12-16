@@ -24,3 +24,9 @@
 
 # 修复Android5.0 VerifyError
 -keepclassmembers class androidx.compose.ui.platform.** { *; }
+
+# Retrofit service interfaces are only instantiated reflectively (java.lang.reflect.Proxy).
+# Without this, R8 full mode assumes the interfaces have no instances and replaces the cast
+# in Retrofit.create() with a ClassCastException, crashing the app at startup.
+-keep interface app.amusic.player.request.network.GithubApi { *; }
+-keep interface app.amusic.player.request.network.LastFMApi { *; }

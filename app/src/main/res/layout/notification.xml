@@ -39,7 +39,7 @@
         android:lines="1"
         android:ellipsize="end"
         android:gravity="start|center_vertical"
-        android:textAppearance="@style/Theme.APlayer.Notification.Title"
+        android:textAppearance="@style/Theme.AMusic.Notification.Title"
         android:layout_marginBottom="@dimen/d5_szie"/>
       <TextView
         android:id="@+id/notify_artist_album"
@@ -48,7 +48,7 @@
         android:lines="1"
         android:ellipsize="end"
         android:gravity="start|center_vertical"
-        android:textAppearance="@style/Theme.APlayer.Notification"/>
+        android:textAppearance="@style/Theme.AMusic.Notification"/>
     </LinearLayout>
 
     <LinearLayout

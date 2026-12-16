@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-  namespace = "remix.myplayer.smb"
+  namespace = "app.amusic.player.smb"
   compileSdk = 36
 
   defaultConfig {

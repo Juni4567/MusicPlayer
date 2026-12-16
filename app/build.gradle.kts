@@ -43,24 +43,24 @@ val properties = readProperties(rootProject.file("local.properties"))
 
 kotlin {
     compilerOptions {
-        freeCompilerArgs.addAll(listOf("-module-name", "remix.myplayer"))
+        freeCompilerArgs.addAll(listOf("-module-name", "app.amusic.player"))
     }
 }
 
 android {
-    namespace = "remix.myplayer"
+    namespace = "app.amusic.player"
 
     compileSdk = 36
     // Use the installed NDK (28.2.13676358 was incomplete on this machine).
     ndkVersion = "27.1.12297006"
 
     defaultConfig {
-        applicationId = "remix.myplayer"
+        applicationId = "app.amusic.player"
         minSdk = 21
         targetSdk = 36
 
-        versionCode = 29913
-        versionName = "2.9.13"
+        versionCode = 29914
+        versionName = "2.9.14"
 
         vectorDrawables.useSupportLibrary = true
 

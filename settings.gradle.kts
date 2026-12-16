@@ -21,7 +21,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "APlayer"
+rootProject.name = "AMusic"
 include(":app")
 include(":baselineprofile")
 include(":feature_smb")
