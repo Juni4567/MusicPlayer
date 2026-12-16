@@ -53,7 +53,13 @@ class MainViewModel @Inject constructor(
     inAppUpdater.cancelDownloadWorker()
     inAppUpdateChecked = true
     viewModelScope.launch {
-      val release = inAppUpdater.checkUpdate(force)
+      val release = try {
+        inAppUpdater.checkUpdate(force)
+      } catch (e: Exception) {
+        // An update check must never take the app down.
+        Timber.w(e, "checkInAppUpdate failed")
+        null
+      }
       Timber.v("checkInAppUpdate release: $release")
       showInAppUpdateDialog(release ?: return@launch)
     }

@@ -2,6 +2,11 @@
 
 All notable changes to A-Music are documented in this file.
 
+## [2.9.15] — 2026-12-16
+
+### Fixed
+- **Crash on launch of the standard (non-FOSS) build when online.** The in-app update check expected the old release-name format and threw an `IndexOutOfBoundsException` on 2.9.14. The update check now reads the version from the release tag (e.g. `v2.9.15`), can no longer crash the app, and offers the APK that matches the installed build (standard or FOSS).
+
 ## [2.9.14] — 2026-12-16
 
 ### Fixed
@@ -111,5 +116,6 @@ All notable changes to A-Music are documented in this file.
 ## [2.1.2.x] — 2026-09
 - `targetSdk` raised to Android 16.
 
+[2.9.15]: https://github.com/Juni4567/MusicPlayer/releases/tag/v2.9.15
 [2.9.14]: https://github.com/Juni4567/MusicPlayer/releases/tag/v2.9.14
 [2.9.13]: https://github.com/Juni4567/MusicPlayer/releases/tag/v2.9.13

@@ -15,6 +15,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.json.Json
 import app.amusic.player.App
+import app.amusic.player.BuildConfig
 import app.amusic.player.R
 import app.amusic.player.data.model.github.Release
 import app.amusic.player.data.prefs.InAppUpdatePrefs
@@ -89,10 +90,11 @@ class InAppUpdater @Inject constructor(
     }
     Timber.v("assets: ${release.assets?.map { "asset: ${it.name}" }}")
 
-    // 取第一个名称包含normal的
+    // Pick the APK that matches this build flavor (the FOSS build ships as "...-FOSS.apk").
+    val wantFoss = BuildConfig.FLAVOR.contains("foss", ignoreCase = true)
     val asset = release.assets?.run {
-      firstOrNull { it.name?.contains("normal", ignoreCase = true) == true }
-        ?: firstOrNull()
+      firstOrNull { it.name?.endsWith(".apk", ignoreCase = true) == true && (it.name?.contains("foss", ignoreCase = true) == true) == wantFoss }
+        ?: firstOrNull { it.name?.endsWith(".apk", ignoreCase = true) == true }
     }
     if (asset == null) {
       if (showToast) {
@@ -101,7 +103,7 @@ class InAppUpdater @Inject constructor(
       return null
     }
 
-    // compare versionCode
+    // Compare release version (from the tag/name, e.g. "v2.9.14") with the installed version.
     val versionCode = getOnlineVersionCode(release)
     if (versionCode <= getLocalVersionCode()) {
       if (showToast) {
@@ -134,31 +136,30 @@ class InAppUpdater @Inject constructor(
     inAppUpdatePrefs.ignoreForever = true
   }
 
-  private fun getLocalVersionCode(): Int {
-    var versionCode = 0
-    try {
-      versionCode =
-        App.context.packageManager.getPackageInfo(App.context.packageName, 0).versionCode
-    } catch (e: PackageManager.NameNotFoundException) {
-      Timber.v(e)
-    }
-    return versionCode
+  /** Installed version as a comparable key, derived from [BuildConfig.VERSION_NAME]. */
+  private fun getLocalVersionCode(): Int = versionKey(BuildConfig.VERSION_NAME)
+
+  /**
+   * Comparable key for the release version, parsed from the tag (e.g. "v2.9.14") or the release
+   * name. Returns 0 when no version can be found so a malformed release never crashes the app.
+   */
+  fun getOnlineVersionCode(release: Release): Int {
+    return versionKey(release.tag_name).takeIf { it > 0 } ?: versionKey(release.name)
   }
 
-  fun getOnlineVersionCode(release: Release): Int {
-    //Release-v1.3.5.2-80
-    release.name?.run {
-      val numberAndCode = this.split("-")
-      if (numberAndCode.size < 2)
-        return 0
-      return numberAndCode[2].toInt()
-    }
-    return 0
+  private fun versionKey(version: String?): Int {
+    val parts = VERSION_REGEX.find(version.orEmpty())?.value
+      ?.split(".")
+      ?.map { it.toIntOrNull()?.coerceIn(0, 99) ?: 0 }
+      ?: return 0
+    return (0 until 4).fold(0) { acc, index -> acc * 100 + (parts.getOrNull(index) ?: 0) }
   }
 
   companion object {
 
     private const val TAG = "InAppUpdater"
+
+    private val VERSION_REGEX = Regex("""\d+(\.\d+)+""")
 
     private const val UNIQUE_NAME = "download_apk"
 
