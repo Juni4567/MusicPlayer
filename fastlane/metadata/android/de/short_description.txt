@@ -1,1 +1,1 @@
-Lokaler Musikplayer mit Songtexten, Themes und WebDAV-Unterstützung
+Offline-Musikplayer mit Songtexten, Stimmungs-Presets und WebDAV/SMB

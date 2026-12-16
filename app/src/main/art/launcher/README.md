@@ -1,22 +1,17 @@
 # A-Music launcher icon
 
-Vector source of truth for the app icon.
+The adaptive icon vector drawables are the source of truth:
 
 | File | Purpose |
 |------|---------|
-| `ic_launcher.svg` | Full icon (gradient + note) |
-| `ic_launcher_background.svg` | Adaptive background (gradient) |
-| `ic_launcher_foreground.svg` | Adaptive foreground (note) |
+| `res/drawable/ic_launcher_background.xml` | Adaptive background (fuchsia → indigo gradient) |
+| `res/drawable/ic_launcher_foreground.xml` | Adaptive foreground (beamed note, rings, sparkles) |
+| `ic_launcher.svg` | Generated combined preview (visible 72dp area, rounded) |
 
-Regenerate Android PNGs (mipmaps + adaptive drawables):
+Regenerate the SVG, the legacy `mipmap-*/ic_launcher.png` files (API < 26) and the fastlane store icon after editing the drawables:
 
 ```bash
-python tools/gen_launcher_icon.py
+python tools/render_launcher_icon.py
 ```
 
-Outputs:
-
-- `res/drawable/ic_launcher_background.png`
-- `res/drawable/ic_launcher_foreground.png`
-- `res/mipmap-*/ic_launcher.png`
-- `tools/out/ic_launcher_512.png` / `ic_launcher_1024.png` (previews)
+Requires Pillow and Google Chrome or Microsoft Edge (used headless to rasterise the SVG).

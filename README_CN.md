@@ -1,64 +1,81 @@
-[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://github.com/rRemix/APlayer/blob/master/LICENSE)
-[![Telegram](https://img.shields.io/badge/Telegram-2CA5E0.svg?logo=telegram&style=flat-square)](https://t.me/joinchat/PqrPPBbM4poRPDH7qnXxLw "Join Telegram Group")
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/icon.png" width="120" alt="A-Music 图标" />
+</p>
 
-# [English](/README.md)
+<h1 align="center">A-Music</h1>
 
-# APlayer - 安卓本地音乐播放器
+<p align="center">
+  基于 Jetpack Compose 的现代化、无广告安卓本地音乐播放器。
+</p>
 
-## 简介
-- 一款基于Jetpack Compose，简洁、功能强大的的音乐播放器
+[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/Juni4567/MusicPlayer)](https://github.com/Juni4567/MusicPlayer/releases/latest)
+
+[English](README.md)
 
 ## 下载
-[<img src="https://play.google.com/intl/en_us/badges/images/generic/en-play-badge.png"
-alt="Get it on Google Play"
-height="80">](https://play.google.com/store/apps/details?id=remix.myplayer)
-[<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png"
-alt="Get it at IzzyOnDroid"
-height="80">](https://apt.izzysoft.de/packages/remix.myplayer)
+
+从 [GitHub Releases](https://github.com/Juni4567/MusicPlayer/releases/latest) 下载最新版本：
+
+- `A-Music-V<版本号>.apk` - 标准版
+- `A-Music-V<版本号>-FOSS.apk` - 不含任何 Google 库的版本
+
+需要 Android 5.0 (API 21) 及以上。
 
 ## 截图
-|   |   |   |   |
-|:-:|:-:|:-:|:-:|
-| <img src="screenshoots/1-home.png" width="200" alt="主页" /> | <img src="screenshoots/2-albums.png" width="200" alt="专辑" /> | <img src="screenshoots/3-playing-cover.png" width="200" alt="播放页封面" /> | <img src="screenshoots/4-playing-lyric.png" width="200" alt="播放页歌词" /> |
-| 主页 | 专辑 | 播放页封面 | 播放页歌词 |
 
-|   |   |   |   |
+| 音乐库 | 正在播放 | 歌词 | 播放与均衡器 |
 |:-:|:-:|:-:|:-:|
-| <img src="screenshoots/5-dark.png" width="200" alt="深色模式" /> | <img src="screenshoots/6-sleep-timer.png" width="200" alt="睡眠定时" /> | <img src="screenshoots/7-desktop-lyric-widget.png" width="200" alt="桌面 歌词 & 组件" /> | <img src="screenshoots/8-lockscreen.png" width="200" alt="锁屏" /> |
-| 深色模式 | 睡眠定时 | 桌面 歌词 & 组件 | 锁屏 |
+| <img src="screenshots/1-library.png" width="200" alt="音乐库" /> | <img src="screenshots/2-now-playing.png" width="200" alt="正在播放" /> | <img src="screenshots/3-lyrics.png" width="200" alt="歌词" /> | <img src="screenshots/4-playback-equalizer.png" width="200" alt="播放与均衡器" /> |
 
-|   |   |   |
+| 睡眠定时 | 深色音乐库 | 深色播放页 |
 |:-:|:-:|:-:|
-| <img src="screenshoots/9-land-home.png" width="220" alt="横屏主页" /> | <img src="screenshoots/10-land-playing.png" width="220" alt="横屏播放" /> | <img src="screenshoots/11-land-desktop-lyric-widget.png" width="220" alt="横屏桌面 歌词 & 组件" /> |
-| 横屏主页 | 横屏播放 | 横屏桌面 歌词 & 组件 |
+| <img src="screenshots/5-sleep-timer.png" width="200" alt="睡眠定时" /> | <img src="screenshots/6-dark-library.png" width="200" alt="深色音乐库" /> | <img src="screenshots/7-dark-now-playing.png" width="200" alt="深色播放页" /> |
 
+| 横屏 |
+|:-:|
+| <img src="screenshots/8-landscape.png" width="480" alt="横屏" /> |
 
 ## 特点
-- 首页 Tab 可配置：歌曲/艺术家/专辑/文件夹/播放列表/远程(WebDAV)
-- 歌词体验：内嵌/本地/在线歌词(网易/酷狗/QQ)，支持逐字歌词与优先级设置
-- 悬浮歌词与桌面小组件
-- 主题：普通/暗色/纯黑，支持自定义主题色
-- 专辑/艺术家封面自动补全
-- 内置标签编辑器：标题/歌手/专辑/歌词
-- 歌单管理：创建、编辑、导入、导出，支持每个歌单独立排序
-- WebDAV 支持：个人云盘串流播放
-- 音效与控制：均衡器、播放速度、睡眠定时
-- 锁屏控制与通知栏播放控制
-- 蓝牙/有线耳机按键控制
-- 自动扫描媒体库，或手动扫描目录
 
+- **音乐库**：首页 Tab 可配置（歌曲、收藏、播放列表、文件夹、专辑、艺术家、流派、最近、远程），支持原位实时搜索
+- **歌词**：内嵌、本地 `.lrc` 与在线歌词，支持逐字歌词
+- **音效**：内置均衡器、倍速、变调、回声、回放增益，音量增强最高 200%
+- **心情预设**：一键组合速度、音调、回声与均衡器（慢速混响、Nightcore、Lo-Fi 等）
+- **主题**：浅色、深色与纯黑，可自定义主题色
+- **封面**：无封面歌曲自动生成封面，并可自动下载专辑与艺术家封面
+- **标签编辑**：标题、艺术家、专辑、歌词
+- **播放列表**：新建、编辑、导入、导出与排序
+- **串流**：支持 WebDAV 与 SMB 服务器
+- **睡眠定时**、桌面小组件、锁屏与通知栏控制
+- **耳机与蓝牙**按键支持
+- **隐私**：无广告、无统计、无内购（见 [Privacy.md](Privacy.md)）
 
-## 感谢
-- [XXPermissions](https://github.com/getActivity/XXPermissions)
-- [Retrofit](https://github.com/square/retrofit)
-- [Timber](https://github.com/JakeWharton/timber)
-- [Leakcanary](https://github.com/square/leakcanary)
-- [ImageCropper](https://github.com/CanHub/Android-Image-Cropper)
-- [TinyPinyin](https://github.com/promeG/TinyPinyin)
-- [TagLib for Android](https://github.com/rRemix/taglib)
+## 构建
 
+```bash
+git clone --recurse-submodules https://github.com/Juni4567/MusicPlayer.git
+cd MusicPlayer
+./gradlew :app:assembleFossDebug
+```
 
-## 最后
-- 如果喜欢或者能给你提供帮助，欢迎Star
-- 因为是刚学安卓的时候就开始做了，很多代码待完善或者重构，还有一些待开发的功能，欢迎Pull Request
-- 有任何问题可以发邮件到我的邮箱: rRemix.me@gmail.com,或者加[tg群](https://t.me/joinchat/PqrPPBbM4poRPDH7qnXxLw)
+构建环境与版本说明见 [Contributing.md](Contributing.md)。
+
+## 文档
+
+- [常见问题](FAQs.md)
+- [更新日志](CHANGELOG.md)
+- [隐私政策](Privacy.md)
+- [贡献指南](Contributing.md)
+
+## 开源库
+
+[Jetpack Compose](https://developer.android.com/jetpack/compose)、[Media3 / ExoPlayer](https://github.com/androidx/media)、[Hilt](https://dagger.dev/hilt/)、[Room](https://developer.android.com/jetpack/androidx/releases/room)、[Glide](https://github.com/bumptech/glide)、[Retrofit](https://github.com/square/retrofit)、[TagLib](https://github.com/taglib/taglib)、[Timber](https://github.com/JakeWharton/timber)、[LeakCanary](https://github.com/square/leakcanary)、[XXPermissions](https://github.com/getActivity/XXPermissions)、[Android Image Cropper](https://github.com/CanHub/Android-Image-Cropper)、[smbj](https://github.com/hierynomus/smbj)。
+
+## 许可证
+
+A-Music 使用 [GNU GPL v3.0](LICENSE) 许可证。
+
+## 贡献与反馈
+
+欢迎提交 Pull Request。问题与建议请[提交 Issue](https://github.com/Juni4567/MusicPlayer/issues)。

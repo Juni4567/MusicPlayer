@@ -1,46 +1,42 @@
-# APlayer.
+# A-Music Privacy Policy
 
-# Privacy Policy
+**Effective date:** 2026-12-16
 
-**Effective Date:** 2026-01-15
+A-Music ("the app") is a free, open-source music player for Android. This policy explains what the app does with your data.
 
-This privacy policy applies to the APlayer app (hereby referred to as "Application") for mobile devices that was created by Remix (hereby referred to as "Service Provider") as a Free service. This service is provided for use "AS IS".
+## Data collection
 
-## Information Collection and Use
-
-**The Application does not collect or transmit any personally identifiable information about you.** 
-
-The Application does not collect any usage data, crash logs (except those automatically collected by Google Play Store which are anonymized), or other analytics data.
+**A-Music does not collect, store on a server, or transmit any personally identifiable information.** It has no analytics, no advertising and no crash-reporting SDKs. Your library, playlists, favorites, play history and settings stay on your device.
 
 ## Permissions
 
-To provide its functionality, the Application requires certain permissions. These permissions are used solely for the purpose of the app's functionality on your device and no data is transmitted to the Service Provider.
+- **Audio / storage (`READ_MEDIA_AUDIO`, `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`):** read your audio files, and write tags or exported playlists when you ask it to.
+- **Foreground service / notifications (`FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `POST_NOTIFICATIONS`, `WAKE_LOCK`):** play music in the background and show playback controls.
+- **Network (`INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`):** used only for the features listed below.
+- **Vibrate:** haptic feedback.
 
-*   **Storage (Read/Write External Storage / Read Media Audio):** Required to read audio files from your device and manage playlists/files as requested by you.
-*   **Foreground Service / Notification:** Required to play music in the background and show playback controls in the notification area.
-*   **Network:** Required only for fetching album art/lyrics if you choose to, or for streaming if you add network sources (e.g., SMB/WebDAV). The Application does not upload your listening history or personal files to any external server managed by the Service Provider.
+## Network use
 
-## Third-Party Service Providers
+The app connects to the internet only when you use a feature that needs it:
 
-The Application may use third-party services that may collect information used to identify you.
+- **Online lyrics and artwork:** song, album or artist names are sent to lyrics and artwork providers (NetEase, KuGou, QQ Music, Last.fm) to find matches. The app only does this when lyrics or artwork are not found locally.
+- **WebDAV / SMB sources:** the app connects to the servers you add, with the credentials you enter. These are stored locally on your device.
+- **Update check:** the app asks the GitHub API for the latest release of this repository. No personal data is sent.
 
-Link to privacy policy of third-party service providers used by the app:
+Those services have their own privacy policies. The app never uploads your listening history or your files to any server operated by the developer.
 
-*   [Google Play Services](https://www.google.com/policies/privacy/)
+## Third-party libraries
 
-## Security
+The **FOSS** build contains no Google libraries. The **Google** build flavor additionally includes Google Play Feature Delivery, which is subject to [Google's privacy policy](https://policies.google.com/privacy).
 
-We value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and we cannot guarantee its absolute security.
+## Children
 
-## Children’s Privacy
+The app does not knowingly collect information from anyone, including children under 13.
 
-These Services do not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children under 13.
+## Changes
 
-## Changes to This Privacy Policy
+If this policy changes, the updated version is published in this repository with a new effective date.
 
-We may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page.
+## Contact
 
-## Contact Us
-
-If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us at GitHub: https://github.com/rRemix/APlayer
- 
+Questions? Open an issue at https://github.com/Juni4567/MusicPlayer/issues

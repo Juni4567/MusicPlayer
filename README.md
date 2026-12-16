@@ -1,62 +1,81 @@
-[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://github.com/rRemix/APlayer/blob/master/LICENSE)
-[![Telegram](https://img.shields.io/badge/Telegram-2CA5E0.svg?logo=telegram&style=flat-square)](https://t.me/joinchat/PqrPPBbM4poRPDH7qnXxLw "Join Telegram Group")
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/icon.png" width="120" alt="A-Music icon" />
+</p>
 
+<h1 align="center">A-Music</h1>
 
-# [中文](/README_CN.md)
+<p align="center">
+  A modern, ad-free local music player for Android, built with Jetpack Compose.
+</p>
 
-# APlayer - Android Music Player
+[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/Juni4567/MusicPlayer)](https://github.com/Juni4567/MusicPlayer/releases/latest)
 
-## Intro
-- A beautiful and powerful music player built with Jetpack Compose
+[中文](README_CN.md)
 
 ## Download
-[<img src="https://play.google.com/intl/en_us/badges/images/generic/en-play-badge.png"
-alt="Get it on Google Play"
-height="80">](https://play.google.com/store/apps/details?id=remix.myplayer)
-[<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png"
-alt="Get it at IzzyOnDroid"
-height="80">](https://apt.izzysoft.de/packages/remix.myplayer)
 
-## Screenshot
-|   |   |   |   |
+Get the latest APK from [GitHub Releases](https://github.com/Juni4567/MusicPlayer/releases/latest):
+
+- `A-Music-V<version>.apk` - standard build
+- `A-Music-V<version>-FOSS.apk` - build without any Google libraries
+
+Requires Android 5.0 (API 21) or newer.
+
+## Screenshots
+
+| Library | Now Playing | Lyrics | Playback & Equalizer |
 |:-:|:-:|:-:|:-:|
-| <img src="screenshoots/1-home.png" width="200" alt="Home Screen" /> | <img src="screenshoots/2-albums.png" width="200" alt="Albums Screen" /> | <img src="screenshoots/3-playing-cover.png" width="200" alt="Playing Cover Screen" /> | <img src="screenshoots/4-playing-lyric.png" width="200" alt="Playing Lyric Screen" /> |
-| Home | Albums | Playing Cover | Playing Lyric |
+| <img src="screenshots/1-library.png" width="200" alt="Library" /> | <img src="screenshots/2-now-playing.png" width="200" alt="Now Playing" /> | <img src="screenshots/3-lyrics.png" width="200" alt="Lyrics" /> | <img src="screenshots/4-playback-equalizer.png" width="200" alt="Playback and Equalizer" /> |
 
-|   |   |   |   |
-|:-:|:-:|:-:|:-:|
-| <img src="screenshoots/5-dark.png" width="200" alt="Dark Mode" /> | <img src="screenshoots/6-sleep-timer.png" width="200" alt="Sleep Timer" /> | <img src="screenshoots/7-desktop-lyric-widget.png" width="200" alt="Desktop Lyric & Widget" /> | <img src="screenshoots/8-lockscreen.png" width="200" alt="Lockscreen" /> |
-| Dark Mode | Sleep Timer | Desktop Lyric & Widget | Lockscreen |
-
-|   |   |   |
+| Sleep Timer | Dark Library | Dark Now Playing |
 |:-:|:-:|:-:|
-| <img src="screenshoots/9-land-home.png" width="220" alt="Landscape Home" /> | <img src="screenshoots/10-land-playing.png" width="220" alt="Landscape Playing" /> | <img src="screenshoots/11-land-desktop-lyric-widget.png" width="220" alt="Landscape Desktop Lyric & Widget" /> |
-| Landscape Home | Landscape Playing | Landscape Desktop Lyric & Widget |
+| <img src="screenshots/5-sleep-timer.png" width="200" alt="Sleep Timer" /> | <img src="screenshots/6-dark-library.png" width="200" alt="Dark Library" /> | <img src="screenshots/7-dark-now-playing.png" width="200" alt="Dark Now Playing" /> |
 
-## Feature
-- Configurable tabs: songs, artists, albums, folders, playlists, remote (WebDAV)
-- Local and online lyrics: embedded/local/online, word-by-word, searchable with priority
-- Floating lyrics and home screen widgets
-- Themes: light, dark, and AMOLED black, with customizable colors
-- Auto download album and artist artwork
-- Built-in tag editor for title/artist/album/lyrics
-- Playlists: create, edit, import, export, and per-playlist sorting
-- WebDAV streaming from your personal cloud storage
-- Playback controls: equalizer, speed control, sleep timer
-- Lock screen controls and Android media notification
-- Bluetooth/wired headset media buttons
-- Auto scan media library or manual folder scan
+| Landscape |
+|:-:|
+| <img src="screenshots/8-landscape.png" width="480" alt="Landscape" /> |
 
-## Thanks
-- [XXPermissions](https://github.com/getActivity/XXPermissions)
-- [Retrofit](https://github.com/square/retrofit)
-- [Timber](https://github.com/JakeWharton/timber)
-- [Leakcanary](https://github.com/square/leakcanary)
-- [ImageCropper](https://github.com/CanHub/Android-Image-Cropper)
-- [TinyPinyin](https://github.com/promeG/TinyPinyin)
-- [TagLib for Android](https://github.com/rRemix/taglib)
+## Features
 
-## Finally
-- Pull request is welcome
-- I'll be appreciate if you star
-- If you have any question,you can send email to rRemix.me@gmail.com,open an issue or join [tg group](https://t.me/joinchat/PqrPPBbM4poRPDH7qnXxLw)
+- **Library**: configurable tabs (songs, favorites, playlists, folders, albums, artists, genres, recent, remote) with live in-place search
+- **Lyrics**: embedded, local `.lrc` and online lyrics, including word-by-word lyrics
+- **Sound**: built-in equalizer, playback speed, pitch, echo, ReplayGain and volume boost up to 200%
+- **Mood presets**: one-tap combinations of speed, pitch, echo and equalizer settings (Slowed & Reverb, Nightcore, Lo-Fi, and more)
+- **Themes**: light, dark and AMOLED black, with custom accent colors
+- **Artwork**: generated covers for songs without artwork, plus automatic album and artist artwork download
+- **Tag editor** for title, artist, album and lyrics
+- **Playlists**: create, edit, import, export and sort
+- **Streaming** from your own WebDAV or SMB server
+- **Sleep timer**, home screen widgets, lock screen and notification controls
+- **Headset and Bluetooth** media button support
+- **Privacy**: no ads, no analytics, no in-app purchases (see [Privacy.md](Privacy.md))
+
+## Build
+
+```bash
+git clone --recurse-submodules https://github.com/Juni4567/MusicPlayer.git
+cd MusicPlayer
+./gradlew :app:assembleFossDebug
+```
+
+See [Contributing.md](Contributing.md) for build requirements and flavors.
+
+## Documentation
+
+- [FAQs](FAQs.md)
+- [Changelog](CHANGELOG.md)
+- [Privacy policy](Privacy.md)
+- [Contributing](Contributing.md)
+
+## Open-source libraries
+
+[Jetpack Compose](https://developer.android.com/jetpack/compose), [Media3 / ExoPlayer](https://github.com/androidx/media), [Hilt](https://dagger.dev/hilt/), [Room](https://developer.android.com/jetpack/androidx/releases/room), [Glide](https://github.com/bumptech/glide), [Retrofit](https://github.com/square/retrofit), [TagLib](https://github.com/taglib/taglib), [Timber](https://github.com/JakeWharton/timber), [LeakCanary](https://github.com/square/leakcanary), [XXPermissions](https://github.com/getActivity/XXPermissions), [Android Image Cropper](https://github.com/CanHub/Android-Image-Cropper), [smbj](https://github.com/hierynomus/smbj).
+
+## License
+
+A-Music is licensed under the [GNU General Public License v3.0](LICENSE).
+
+## Contributing and support
+
+Pull requests are welcome. For bugs and questions, [open an issue](https://github.com/Juni4567/MusicPlayer/issues).
